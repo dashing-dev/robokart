@@ -45,7 +45,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void getMe().then((result) => {
       if (cancelled) return;
       if (result.ok) setSession({ status: "authenticated", user: result.data });
-      else if (result.error.isUnauthenticated) setSession({ status: "anonymous" });
+      else if (result.error.isUnauthenticated || result.error.isForbidden) setSession({ status: "anonymous" });
       else setSession({ status: "error" });
     });
     return () => {
